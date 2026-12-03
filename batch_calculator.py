@@ -8,6 +8,39 @@ from calculator import add, subtract, multiply, divide
 
 
 def process_calculation(operation, a_text, b_text):
+    
+    op = "".join(str(operation).split())
+    a = "".join(str(a_text).split())
+    b = "".join(str(b_text).split())
+
+    try:
+        match op:
+            case "add":
+                result = add(int(a), int(b))
+
+            case "subtract":
+                result = subtract(int(a), int(b))
+
+            case "multiply":
+                result = multiply(int(a), int(b))
+
+            case "divide":
+                result = divide(int(a), int(b))
+
+            case _:
+                return ("ERROR", "", "Unknown Operation")
+
+        return ("OK", result, "")
+    
+    except AttributeError:
+       return ("ERROR", "", "Unknown Operation")
+    except ValueError:
+        return ("ERROR", "", "Invalid Number")
+    except ZeroDivisionError:
+        return ("ERROR", "", "Division By Zero")
+    
+        
+    
     """Return (status, result, error_code) for one calculation.
 
     Inputs are strings. Trim whitespace and use the four imported lab functions.
@@ -18,4 +51,5 @@ def process_calculation(operation, a_text, b_text):
     Check errors in order: UNKNOWN_OPERATION, INVALID_NUMBER, DIVISION_BY_ZERO.
     See the brief for the full contract. You may add small helper functions.
     """
-    raise NotImplementedError("Complete process_calculation for the coursework")
+
+
