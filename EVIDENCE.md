@@ -16,23 +16,43 @@ submit the final CI run as a separate PDF or screenshot.
 
 ## 1. Starting point and Git review
 
-- Starting commit: 834fa3f56a278a73c834695157f2cb1a1dfb6321
-- Reused lab files, tests and examples: [identify and acknowledge]
-- Feature branch and PR: [name, URL and saved PR file in evidence/]
-- Self-review: [what you checked in the diff and the outcome]
+- Starting commit: 
+	834fa3f56a278a73c834695157f2cb1a1dfb6321
+- Reused lab files, tests and examples: 
+	.github/ci.yml from week 7 lab, README.md from week 1 lab has been amended, calculator.py devloped in lab, test_calculator.py developed in lab
+- Feature branch and PR:
+	coursework, "PR pending"
+- Self-review: 
+	Pending step 4
 
 ## 2. Test failure, diagnosis and fix
 
 Plan this before fixing the chosen missing requirement or defect. An initially
 missing feature is acceptable; retain the test in the final suite.
 
-- Requirement and retained test: [R number, test file/function]
-- Expected result and actual failure: [your explanation]
+- Requirement and retained test: [R number, test file/function] 
+	R number: 5 and 7
+	test file: test_batch_calculator.py
+	test function: test_add
+- Expected result and actual failure: 
+	Expected test to fail, test failed due to notImplementedError 
 - Before/fix commits: [hashes]
+	Before: e53ab4399a4b6c47dc2d064b3c5e49ac12e2e954
+	Fix: e7d00962a8b436e53017314f528799e3148b5ee3
 - Failing/passing local runs: [commands, outcomes and saved log paths]
+	fail: python3 -m pytest -v > evidence/local-before.txt 2>&1, test failed. evidence/local-before.txt
+	pass: python3 -m pytest -v > evidence/local-after.txt 2>&1, test passed, evidence/local-after.txt
 - Failing/passing CI runs: [URLs, matching commit hashes and saved files in evidence/]
+	fail: https://github.com/f-a-ford/Calculator/actions/runs/46652486255, e53ab4399a4b6c47dc2d064b3c5e49ac12e2e954, evidence/ci-before.png evidence/ci-before.txt
+	pass: https://github.com/f-a-ford/Calculator/actions/runs/47132546673, e7d00962a8b436e53017314f528799e3148b5ee3, evidence/ci-after.png evidence/ci-after.txt
 - CI diagnosis: [event, runner, job, failed step and useful log message]
-- Cause and implementation fix: [explain what changed and why]
+	Event: push
+	runner: Ubuntu-latest
+	Job: run the tests
+	Failed step: test_add
+	Log: FAILED test_batch_calculator.py::test_add - NotImplementedError: Complete process_calculation for the coursework
+- Cause and implementation fix: 
+	Error due to stub function attempting to be tested. Fixed by implementing function functionality
 
 ## 3. Repeatable checks and local hook
 
