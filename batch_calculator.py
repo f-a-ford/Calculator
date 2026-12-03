@@ -16,16 +16,16 @@ def process_calculation(operation, a_text, b_text):
     try:
         match op:
             case "add":
-                result = add(int(a), int(b))
+                result = round(add(float(a), float(b)), 15)
 
             case "subtract":
-                result = subtract(int(a), int(b))
+                result = round(subtract(float(a), float(b)))
 
             case "multiply":
-                result = multiply(int(a), int(b))
+                result = round(multiply(float(a), float(b)))
 
             case "divide":
-                result = divide(int(a), int(b))
+                result = round(divide(float(a), float(b)))
 
             case _:
                 return ("ERROR", "", "Unknown Operation")
@@ -51,5 +51,3 @@ def process_calculation(operation, a_text, b_text):
     Check errors in order: UNKNOWN_OPERATION, INVALID_NUMBER, DIVISION_BY_ZERO.
     See the brief for the full contract. You may add small helper functions.
     """
-
-

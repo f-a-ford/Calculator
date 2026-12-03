@@ -48,7 +48,7 @@ missing feature is acceptable; retain the test in the final suite.
 - CI diagnosis: [event, runner, job, failed step and useful log message]
 	Event: push
 	runner: Ubuntu-latest
-	Job: run the tests
+	Job: tests: Run the tests
 	Failed step: test_add
 	Log: FAILED test_batch_calculator.py::test_add - NotImplementedError: Complete process_calculation for the coursework
 - Cause and implementation fix: 
