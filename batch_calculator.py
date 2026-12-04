@@ -19,25 +19,25 @@ def process_calculation(operation, a_text, b_text):
                 result = round(add(float(a), float(b)), 15)
 
             case "subtract":
-                result = round(subtract(float(a), float(b)))
+                result = round(subtract(float(a), float(b)), 15)
 
             case "multiply":
-                result = round(multiply(float(a), float(b)))
+                result = round(multiply(float(a), float(b)), 15)
 
             case "divide":
-                result = round(divide(float(a), float(b)))
+                result = round(divide(float(a), float(b)), 15)
 
             case _:
-                return ("ERROR", "", "Unknown Operation")
+                return ("ERROR", "", "UNKNOWN_OPERATION")
 
         return ("OK", result, "")
     
     except AttributeError:
-       return ("ERROR", "", "Unknown Operation")
+       return ("ERROR", "", "UNKNOWN_OPERATION")
     except ValueError:
-        return ("ERROR", "", "Invalid Number")
+        return ("ERROR", "", "INVALID_NUMBER")
     except ZeroDivisionError:
-        return ("ERROR", "", "Division By Zero")
+        return ("ERROR", "", "DIVISION_BY_ZERO")
     
         
     

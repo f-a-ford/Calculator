@@ -68,10 +68,14 @@ commit attempt has no new commit hash; identify its base commit and changes.
 ## 4. Native and container batch runs
 
 - Native normal/mixed runs: [commands and saved output/diagnostic paths]
+	Normal: python3 batch_runner.py data/normal.csv normal.csv, evidence/normal-results.csv
+	Mixed: python3 batch_runner.py data/mixed.csv mixed-results.csv, evidence/mixed-results.csv
 - Container build/run commands and image tag: [README reference or commands]
 - Input/output transfer: [how files enter and leave the container]
 - Mixed-run interpretation: [summary, one error and later successful records]
+	4 Errors occured successfully, one such error: 2, Error, , DIVISION_BY_ZERO
 - Python version and Docker environment: [what you used]
+	python: 3.14.4
 
 ## 5. Container checks in CI during development
 
