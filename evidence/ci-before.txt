@@ -1,0 +1,17 @@
+___________________________________ test_add ___________________________________
+
+    def test_add():
+>   	assert process_calculation("add", 2, 3) == ("OK", 5, "")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+test_batch_calculator.py:4: 
+
+...
+
+E       NotImplementedError: Complete process_calculation for the coursework
+
+batch_calculator.py:21: NotImplementedError
+=========================== short test summary info ============================
+FAILED test_batch_calculator.py::test_add - NotImplementedError: Complete process_calculation for the coursework
+========================= 1 failed, 6 passed in 0.03s ==========================
+Error: Process completed with exit code 1.
