@@ -57,10 +57,34 @@ missing feature is acceptable; retain the test in the final suite.
 ## 3. Repeatable checks and local hook
 
 - Common check script: [path and invocation used locally and in CI]
+	Path: ./check.sh
+	Invocation: ./check.sh (Same for both local and CI)
 - Prerequisites and hook installation: [commands or README reference]
+	Detailed in the README
+	Path: ./hooks/pre-commit
 - Blocked commit attempt: [short transcript, base commit and working-tree state]
+	Commands: git add test_batch_calculator.py
+		  git commit -m "Adding failing commit"
+	Transcript:
+		=== Calculator quality gate ===
+		{results of quality gate test}
+		FAILED test_batch_calculator.py::test_add - AssertionError: assert ('OK', 5.0, '') == ('OK', 4, '')		
+	Hash of commit before attempt: ac360b6884130c5d482177948a554ed27f487668
+	Uncommitted file changes: test_batch_calculator.py (changed add check result from 5 -> 4)
 - Permitted commit after the fix: [short transcript and resulting hash]
+	Commands: git add hooks/pre-commit
+		  git commit -m "Added pre-commit hook"
+	Transcript:
+		=== Calculator quality gate ===		
+		QUALITY GATE PASSED
+		[coursework 1e4bbb4] Add pre-commit hook
+		 1 file changed, 23 insertions(+)
+		 create mode 100644 hooks/pre-commit
+	Commit Hash: 1e4bbb4af2a1f271cc8eecb323c62a0c22430134
 - Hook limitations and independent CI checks: [your explanation]
+	The hook gives early feedback because it runs every time before a commit happens. This helps to ensure a commit that does not pass the established checks does not get pushed.
+	The hook can be disabled by removing it from the .git/hooks directory, or by renaming it. git commit --no-verify will prevent any commit hooks from running.
+	Since the hook is not always going to run, the CI must also run the checks to ensure the commit passes. It also allows others to see the error.
 
 The hook may use the same failure case as section 2 or another case. A blocked
 commit attempt has no new commit hash; identify its base commit and changes.

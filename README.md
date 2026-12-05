@@ -16,6 +16,8 @@ Prerequisite: Python3
 Test Dependency: pytest, SCCM4910 venv
 Test activation: source /opt/python-venv/sccm-4910/bin/activate
 		 ./check.sh
+Hook Dependency: check.sh
+Hook Activation: cp hooks/pre-commit .git/hooks/pre-commit && chmod +x .git/hooks/pre-commit
 Expected test result: QUALITY GATE PASSED
 Run: python3 batch_runner.py {file, provided: data/normal.csv and data/mixed.csv} {output file, eg: resutls.csv}
 The program prints {Line number}, {OK/ERROR}, {result}, {Error code}
