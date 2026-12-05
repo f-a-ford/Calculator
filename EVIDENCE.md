@@ -19,7 +19,7 @@ submit the final CI run as a separate PDF or screenshot.
 - Starting commit: 
 	834fa3f56a278a73c834695157f2cb1a1dfb6321
 - Reused lab files, tests and examples: 
-	.github/ci.yml from week 7 lab, README.md from week 1 lab has been amended, calculator.py devloped in lab, test_calculator.py developed in lab
+	.github/ci.yml from week 7 lab, README.md from week 1 lab has been amended, calculator.py devloped in lab, test_calculator.py developed in lab, check.sh developed in lab
 - Feature branch and PR:
 	coursework, "PR pending"
 - Self-review: 
